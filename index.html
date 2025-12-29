@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social media</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+
+
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>Social Studio</h1>
+            <p class="subtitle">Connect, Share, and Grow Your Digital Presence</p>
+        </header>
+
+        <div class="hero-section">
+            <h2 class="hero-title">Welcome to the Future of Social Connection</h2>
+            <p class="hero-text">Transform your social media experience with our powerful integration platform. Share
+                content seamlessly across all platforms and engage with your audience like never before.</p>
+        </div>
+
+        <div class="grid-container">
+            <div class="share-section">
+                <h2 class="section-title">🚀 Share Your Content</h2>
+                <div class="share-buttons">
+                    <div class="share-btn facebook" onclick="shareOn('facebook')">
+                        <div class="share-icon">
+                            <i class="fa-brands fa-facebook"></i>
+                        </div>
+                        <div class="share-title">Facebook</div>
+                    </div>
+                    <div class="share-btn twitter" onclick="shareOn('twitter')">
+                        <div class="share-icon">
+                            <i class="fa-brands fa-twitter"></i>
+                        </div>
+                        <div class="share-title">Twitter</div>
+                    </div>
+                    <div class="share-btn linkedin" onclick="shareOn('linkedin')">
+                        <div class="share-icon">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </div>
+                        <div class="share-title">LinkedIn</div>
+                    </div>
+                    <div class="share-btn whatsapp" onclick="shareOn('whatsapp')">
+                        <div class="share-icon">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="share-title">WhatsApp</div>
+                    </div>
+                    <div class="share-btn instagram" onclick="shareOn('instagram')">
+                        <div class="share-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div class="share-title">Instagram</div>
+                    </div>
+                    <div class="share-btn youtube" onclick="shareOn('youtube')">
+                        <div class="share-icon">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div class="share-title">YouTube</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-comment"></i>
+                </div>
+                <h3>Live Activity Feed</h3>
+                <div class="feed-section">
+                    <div class="feed-container" id="feedContainer"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-person-circle-plus"></i>
+                </div>
+                <h3>Connect With Us</h3>
+                <div class="connect-section">
+                    <div class="account-card">
+                        <div class="account-info">
+                            <div class="platform-icon fb">
+                                <i class="fa-brands fa-facebook"></i>
+
+                            </div>
+                            <div class="account-details">
+                                <h4>Facebook</h4>
+                                <p class="followers">658K followers</p>
+                            </div>
+                        </div>
+                        <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+                    </div>
+                    <div class="account-card">
+                        <div class="account-info">
+                            <div class="platform-icon tw">
+                                <i class="fa-brands fa-twitter"></i>
+
+                            </div>
+                            <div class="account-details">
+                                <h4>Twitter</h4>
+                                <p class="followers">425K followers</p>
+                            </div>
+                        </div>
+                        <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+                    </div>
+                    <div class="account-card">
+                        <div class="account-info">
+                            <div class="platform-icon ig">
+                                <i class="fa-brands fa-instagram"></i>
+
+
+                            </div>
+                            <div class="account-details">
+                                <h4>Instagram</h4>
+                                <p class="followers">1.2M followers</p>
+                            </div>
+                        </div>
+                        <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+                    </div>
+                    <div class="account-card">
+                        <div class="account-info">
+                            <div class="platform-icon yt">
+                                <i class="fa-brands fa-youtube"></i>
+
+                            </div>
+                            <div class="account-details">
+                                <h4>YouTube</h4>
+                                <p class="followers">890K subscribers</p>
+                            </div>
+                        </div>
+                        <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        const posts = [
+            { user: "Maya Johnson", initial: "M", content: "🎨 Just finished designing our new product line! Can't wait to share it with you all! ✨", likes: 2.4, comments: 156, time: "2h ago" },
+            { user: "Alex Chen", initial: "A", content: "New tutorial video is live! Learn the secrets of modern design 🚀", likes: 1.8, comments: 89, time: "4h ago" },
+            { user: "Sophie Martinez", initial: "S", content: "Behind the scenes of our latest photoshoot 📸 Amazing team work! 💜", likes: 3.2, comments: 234, time: "6h ago" },
+            { user: "Ryan Foster", initial: "R", content: "Exciting announcement coming tomorrow! Stay tuned 🔥", likes: 4.1, comments: 312, time: "8h ago" },
+            { user: "Emma Wilson", initial: "E", content: "Thank you for 500K followers! You're all incredible! ❤️🎉", likes: 5.6, comments: 487, time: "10h ago" }
+        ];
+
+        function populateFeed() {
+            const container = document.getElementById('feedContainer');
+            posts.forEach(post => {
+                const postEl = document.createElement('div');
+                postEl.className = 'post';
+                postEl.innerHTML = `
+                    <div class="post-header">
+                        <div class="avatar">${post.initial}</div>
+                        <div class="post-user">
+                            <div class="post-username">${post.user}</div>
+                            <div class="post-time">${post.time}</div>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="likePost(this)">❤️ ${post.likes}K</button>
+                        <button class="action-btn">💬 ${post.comments}</button>
+                        <button class="action-btn">🔄 Share</button>
+                    </div>
+                `;
+                container.appendChild(postEl);
+            });
+        }
+
+        function shareOn(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Check out Social Studio!');
+
+            let shareUrl = '';
+            switch (platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
+                    break;
+                case 'linkedin':
+                    shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${text}%20${url}`;
+                    break;
+                case 'instagram':
+                    shareUrl = `https://www.instagram.com/`;
+                    break;
+                case 'youtube':
+                    shareUrl = `https://www.youtube.com/`;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+            }
+        }
+
+        function toggleFollow(btn) {
+            if (btn.classList.contains('following')) {
+                btn.classList.remove('following');
+                btn.textContent = 'Follow';
+            } else {
+                btn.classList.add('following');
+                btn.textContent = '✓ Following';
+            }
+        }
+
+        function likePost(btn) {
+            const currentLikes = parseFloat(btn.textContent.match(/[\d.]+/)[0]);
+            btn.innerHTML = `❤️ ${(currentLikes + 0.1).toFixed(1)}K`;
+        }
+
+        populateFeed();
+    </script>
+
+
+
+
+
+</body>
+
+</html>
